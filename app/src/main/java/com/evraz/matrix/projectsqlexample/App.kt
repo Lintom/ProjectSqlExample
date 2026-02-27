@@ -23,5 +23,6 @@ class App: Application() {
         instance = this
 
         DBHelper.populateDb(instance)
+        DBHelper.updateDb(instance)
     }
 }

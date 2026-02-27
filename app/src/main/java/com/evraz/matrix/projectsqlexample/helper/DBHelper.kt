@@ -24,10 +24,10 @@ object DBHelper {
             }
 
             db.operatingSystemDao().apply {
-                insertManual(1, "DOS")
-                insertManual(2, "Windows 1.0")
-                insertManual(3, "System 1")
-                insertManual(4, "Ubuntu 4.10")
+                insertManual(1, "DOS", 1, 1)
+                insertManual(2, "Windows 1.0", 1, 2)
+                insertManual(3, "System 1", 2, 3)
+                insertManual(4, "Ubuntu 4.10",3, 4)
             }
 
             db.releaseDateDao().apply {
@@ -35,6 +35,23 @@ object DBHelper {
                 insert(ReleaseDateEntity(2, "1985"))
                 insert(ReleaseDateEntity(3, "1984"))
                 insert(ReleaseDateEntity(4, "2004"))
+            }
+        }
+    }
+
+    fun updateDb(context: Context) {
+        val db = AppDatabase.getInstance(context)
+        CoroutineScope(Dispatchers.IO).launch {
+            db.operatingSystemDao().apply {
+                updateCompanyIdManual(1, 1)
+                updateCompanyIdManual(2, 1)
+                updateCompanyIdManual(3, 2)
+                updateCompanyIdManual(4, 3)
+
+                updateReleaseDateIdIdManual(1, 1)
+                updateReleaseDateIdIdManual(2, 2)
+                updateReleaseDateIdIdManual(3, 3)
+                updateReleaseDateIdIdManual(4, 4)
             }
         }
     }
