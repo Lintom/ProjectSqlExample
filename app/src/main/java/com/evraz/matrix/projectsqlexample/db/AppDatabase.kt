@@ -4,6 +4,8 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import com.evraz.matrix.projectsqlexample.db.dao.CompanyDao
 import com.evraz.matrix.projectsqlexample.db.dao.OperatingSystemDao
 import com.evraz.matrix.projectsqlexample.db.dao.ReleaseDateDao
@@ -16,7 +18,8 @@ import net.sqlcipher.database.SupportFactory
  * Created by Konstantin Kroshkin on 27.02.2026.
  */
 
-@Database(entities = [OperatingSystemEntity::class, CompanyEntity::class, ReleaseDateEntity::class], version = 1, exportSchema = false)
+@Database(entities = [OperatingSystemEntity::class, CompanyEntity::class, ReleaseDateEntity::class],
+    version = 2, exportSchema = true)
 abstract class AppDatabase : RoomDatabase() {
 
     companion object {
@@ -33,6 +36,7 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "encrypted_app_database.db"
                 )
+                    .addMigrations(MIGRATION_1_2)
                     .allowMainThreadQueries() // Используем главный поток только для примера на тестовом проекте
                     // Используем SupportFactory для передачи пароля
                     .openHelperFactory(SupportFactory(PASSPHRASE.toByteArray()))
@@ -47,4 +51,11 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun operatingSystemDao(): OperatingSystemDao
     abstract fun companyDao(): CompanyDao
     abstract fun releaseDateDao(): ReleaseDateDao
+}
+
+val MIGRATION_1_2 = object : Migration(1, 2) {
+    override fun migrate(database: SupportSQLiteDatabase) {
+        database.execSQL("ALTER TABLE operating_systems ADD COLUMN company_id INTEGER DEFAULT 0 NOT NULL");
+        database.execSQL("ALTER TABLE operating_systems ADD COLUMN release_date_id INTEGER DEFAULT 0 NOT NULL");
+    }
 }

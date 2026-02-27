@@ -31,6 +31,7 @@ androidx-material3 = { group = "androidx.compose.material3", name = "material3" 
 room-runtime = { module = "androidx.room:room-runtime", version.ref = "roomVersion"}
 room-ktx = { module = "androidx.room:room-ktx", version.ref = "roomVersion"}
 room-compiler = { module = "androidx.room:room-compiler", version.ref = "roomVersion" }
+room-testing = { module = "androidx.room:room-testing", version.ref = "roomVersion" }
 sqlite = { module = "androidx.sqlite:sqlite", version.ref = "sqliteVersion" }
 sqlcipher-android = { module = "net.zetetic:android-database-sqlcipher", version.ref = "sqlcipherVersion" }
 
@@ -39,4 +40,5 @@ android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+room-plugin = { id = "androidx.room", version.ref = "roomVersion"}
 
